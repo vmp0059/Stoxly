@@ -1,0 +1,23 @@
+{
+  "name": "stoxly",
+  "version": "1.0.0",
+  "description": "Stoxly - Stock Trading Platform",
+  "workspaces": [
+    "backend",
+    "frontend",
+    "Dashboard"
+  ],
+  "scripts": {
+    "start": "concurrently \"npm start --workspace=backend\" \"npm start --workspace=frontend\" \"cross-env PORT=3001 npm start --workspace=Dashboard\"",
+    "start:backend": "npm start --workspace=backend",
+    "start:frontend": "npm start --workspace=frontend",
+    "start:dashboard": "PORT=3001 npm start --workspace=Dashboard",
+    "install:all": "npm install"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.1.0"
+  }
+}
